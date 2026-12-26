@@ -484,7 +484,7 @@
       "flags": [
         "-O2",
         "--hoist-limit",
-        "8",
+        "14",
         "--reuse-cube-descriptors",
         "--coalesce-scalar-copies",
         "--prune-word-extensions",
@@ -508,7 +508,6 @@
         "--schedule-vf-loops",
         "--overlap-scalar-waits",
         "--early-pipe-signals",
-        "--opt-pipe-sched",
         "--opt-scalar-postra",
         "--opt-regalloc",
         "--opt-regalloc-split",
@@ -517,7 +516,6 @@
         "--opt-bar-downgrade",
         "--opt-narrow-mte3-bar",
         "--opt-unroll-cube-loops",
-        "--opt-lsr",
         "--opt-ldp-stp",
         "--schedule-vf-blocks",
         "--fold-vf-mem-offsets",
@@ -525,7 +523,7 @@
         "--vf-flatten-limit",
         "64"
       ],
-      "notes": "Phase-isolated DraftAttn + DraftFFN (MX4Direct & persistent JE chain) megakernel; Stage-6 dedup + compact 7-peer comm loops + --hoist-limit 8 + --opt-regalloc-split + --opt-narrow-mte3-bar cuts AIV ICache misses -67% (5.5%->1.8%) and shrinks je_draft_chain_true_true ELF -7.68 KB."
+      "notes": "Phase-isolated DraftAttn + DraftFFN (MX4Direct & persistent JE chain) megakernel."
     },
     "fused_target_40l": {
       "core_mode": "mixed",
@@ -586,7 +584,7 @@
       "flags": [
         "-O2",
         "--hoist-limit",
-        "14",
+        "8",
         "--reuse-cube-descriptors",
         "--coalesce-scalar-copies",
         "--prune-word-extensions",
@@ -606,9 +604,11 @@
         "--opt-pipe-sched",
         "--opt-scalar-postra",
         "--opt-regalloc",
+        "--opt-regalloc-split",
         "--opt-const-reuse",
         "--pipe-aware-bar",
         "--opt-bar-downgrade",
+        "--opt-narrow-mte3-bar",
         "--opt-unroll-cube-loops",
         "--opt-lsr",
         "--opt-ldp-stp",
@@ -618,7 +618,7 @@
         "--vf-flatten-limit",
         "64"
       ],
-      "notes": "5-kernel cross-bookend fusion pairs (ag_fused_verifier_seed_mte_k and ag_fused_draft_tail_input_mte_k); mixed Cube+Vector+MTE with pipe-sched + --opt-bar-downgrade + --opt-unroll-cube-loops + compact CFG VF lowering (--vf-flatten-limit 64)."
+      "notes": "Cross-bookend fusion pairs (ag_fused_verifier_seed_mte_k and ag_fused_draft_tail_input_mte_k)."
     }
   }
 }
